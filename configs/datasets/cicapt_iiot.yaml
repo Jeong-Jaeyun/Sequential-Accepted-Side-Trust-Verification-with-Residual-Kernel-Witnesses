@@ -1,0 +1,16 @@
+project:
+  port: "cicapt_iiot"
+  raw_path: "data/raw/CICAPT-IIOT"
+  processed_dir: "data/processed/cicapt_iiot"
+  artifacts_dir: "artifacts/cicapt_iiot"
+  results_dir: "results/cicapt_iiot"
+
+time:
+  timezone: "UTC"
+  dt_minutes: 5
+
+dataset:
+  name: "CICAPT-IIOT"
+  role: "main"
+  raw_format: "pcap_with_provided_networkdata_csv"
+  preprocess_script: "experiments.preprocess_cicapt_iiot"

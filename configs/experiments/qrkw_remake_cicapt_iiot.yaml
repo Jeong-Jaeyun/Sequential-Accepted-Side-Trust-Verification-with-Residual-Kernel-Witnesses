@@ -1,0 +1,62 @@
+project:
+  port: "cicapt_iiot"
+  raw_path: "data/raw/CICAPT-IIOT"
+  processed_dir: "data/processed/cicapt_iiot"
+  artifacts_dir: "artifacts/cicapt_iiot"
+  results_dir: "results/cicapt_iiot"
+
+time:
+  timezone: "UTC"
+  dt_minutes: 5
+  t0: null
+
+dataset:
+  name: "CICAPT-IIOT"
+  role: "main"
+  raw_format: "pcap_with_provided_networkdata_csv"
+  preprocess_script: "experiments.preprocess_cicapt_iiot"
+
+verification:
+  implementation: "s3_mev"
+  pipeline_mode: "s3_qrkw_strongq"
+  qbm_threshold: 0.55
+  qrkw_threshold: null
+  qbm_auto_threshold_from_a0: true
+  qbm_threshold_quantile: 0.01
+  qbm_threshold_min_samples: 20
+  qbm_threshold_calibration_windows: 300
+  qbm_threshold_stage: "accepted_only"
+  qbm_calibration_mode: "benign_only"
+  qbm_contrastive_attack_ids: []
+  qbm_use_saved_calibration: true
+  qbm_save_calibration: true
+  qbm_calibration_artifact: null
+
+qrkw:
+  qrkw_backend_mode: "exact_state"
+  qrkw_num_prototypes: 32
+  qrkw_top_k: 5
+  qrkw_kernel_power: 1.0
+  qrkw_prototype_selection: "farthest_point"
+  qrkw_shot_penalty: 0.18
+  qbm_feature_set_version: "residual_v2"
+  qbm_calibration_version: "benign_only_v1"
+  qiskit_layers: 2
+  qiskit_input_phase_scale: 0.28
+  qiskit_feature_keys:
+    - "r_trust_sim_gap"
+    - "r_overlap_spread"
+    - "r_context_dev"
+    - "r_policy_gray_contra"
+    - "r_trust_sim_prod"
+    - "r_benign_delta"
+    - "r_temporal_inconsistency"
+    - "r_witness_disagree"
+  qiskit_visible_weights: [0.92, 0.84, 0.88, 0.90, 0.56, 0.86, 0.82, 0.88]
+  qiskit_visible_pair_couplings:
+    - [0, 1, 0.18]
+    - [0, 4, 0.14]
+    - [2, 3, 0.18]
+    - [2, 5, 0.20]
+    - [6, 7, 0.20]
+    - [3, 6, 0.16]
